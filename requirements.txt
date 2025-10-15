@@ -1,0 +1,17 @@
+# === Temel Gereksinimler ===
+
+python-dotenv==1.0.1
+torch>=2.2.0
+transformers>=4.40.0
+sentencepiece>=0.2.0
+sacremoses>=0.1.1
+
+# === API / CLI Çalışması İçin ===
+
+fastapi>=0.110.0
+uvicorn>=0.27.0
+
+# === Yardımcı Kütüphaneler ===
+
+loguru>=0.7.2
+pytest>=8.1.0

@@ -1,4 +1,4 @@
-# 🧬 AI Assistant
+# 🧠 AI Assistant
 
 AI Assistant, modüler yapıda tasarlanmış, tamamen lokal çalışabilen ve Türkçe dil desteğine sahip bir yapay zekâ asistanıdır.
 Proje, **Hugging Face Transformers** tabanlı modellerle çalışır ve kolayca genişletilebilir bir mimariye sahiptir.
@@ -40,7 +40,7 @@ ai_assistant/
 ├── data/
 │   └── cache/                # Local Hugging Face modelleri
 │
-├── run.py                    # Giriş noktaları
+├── run.py                    # Giriş noktası
 ├── requirements.txt
 └── README.md
 ```
@@ -65,6 +65,37 @@ Projede kullanılan modeller:
 
 Bu modeller ilk çalıştırmada otomatik olarak `data/cache/` altına kaydedilir.
 İstersen Hugging Face üzerinden local olarak da ekleyebilirsin.
+
+### ⚙️ Model Kurulumu
+
+Bu proje **Hugging Face modellerini local cache dizinine indirerek** çalışır.
+İlk defa çalıştırmadan önce aşağıdaki komutlarla modelleri indirmeniz önerilir:
+
+```bash
+# Hugging Face CLI yüklü değilse:
+pip install -U "huggingface_hub[cli]"
+
+# Türkçe → İngilizce çeviri modeli
+huggingface-cli download Helsinki-NLP/opus-mt-tr-en --local-dir ./data/cache/opus-mt-tr-en
+
+# İngilizce → Türkçe çeviri modeli
+huggingface-cli download Helsinki-NLP/opus-mt-tc-big-en-tr --local-dir ./data/cache/opus-mt-tc-big-en-tr
+
+# Sohbet modeli (AI beyni)
+huggingface-cli download facebook/blenderbot-400M-distill --local-dir ./data/cache/models--facebook--blenderbot-400M-distill
+```
+
+İndirilen dosyalar `data/cache/` klasöründe saklanır.
+Bu işlem yalnızca ilk kurulumda yapılır.
+Sonrasında sistem **offline olarak** (internetsiz) çalışabilir ✅
+
+> 💡 Alternatif: Modelleri manuel olarak indirip `data/cache/` dizinine çıkarabilirsiniz.
+
+### 🔐 Not
+
+`data/cache/` klasörü `.gitignore` içindedir,
+yani model dosyaları GitHub’a yüklenmez (repo boyutu küçük kalır).
+Projeyi klonlayan kullanıcılar yukarıdaki komutlarla modelleri indirebilir.
 
 ### 3️⃣ Çalıştır:
 
@@ -99,7 +130,7 @@ python run.py
 
 ---
 
-## 🧮 Geliştirme Planları
+## 🧰 Geliştirme Planları
 
 * Personality (karakter/tonlama) sistemi
 * Loglama ve hata izleme altyapısı

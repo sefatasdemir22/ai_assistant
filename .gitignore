@@ -1,0 +1,7 @@
+# Cache ve model dosyalarını hariç tut
+data/cache/
+data/logs/
+__pycache__/
+*.pyc
+.env
+.env.example

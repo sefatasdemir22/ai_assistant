@@ -1,161 +1,79 @@
-# 🧠 AI Assistant
+# Local AI Assistant
 
-AI Assistant, modüler yapıda tasarlanmış, tamamen lokal çalışabilen ve Türkçe dil desteğine sahip bir yapay zekâ asistanıdır.
-Proje, **Hugging Face Transformers** tabanlı modellerle çalışır ve kolayca genişletilebilir bir mimariye sahiptir.
+An experimental, modular Python project for running local language-model workflows with Hugging Face Transformers.
 
----
+The repository explores a small assistant architecture with separate chat and translation modules, local model caching, and a simple command-line entry point.
 
-## ⚙️ Özellikler
+## Current Scope
 
-* **Tamamen modüler yapı:** Her bileşen (chat, çeviri, görsel açıklama vb.) ayrı bir modül olarak tasarlanmıştır.
-* **Türkçe ↔ İngilizce çeviri sistemi:** Helsinki-NLP modelleriyle local olarak çalışır.
-* **Offline çalışma desteği:** İnternete gerek kalmadan model cache’lerinden çalışabilir.
-* **Geliştirici dostu:** Açık, anlaşılır klasör yapısı ve yorumlanabilir kod mimarisi.
-* **Doğal dil filtresi:** Yanıtlar sadeleştirilip Türkçe’ye uygun hale getirilir.
-* **Kolay genişletilebilirlik:** Yeni modüller (ör. summarizer, sentiment analyzer) kolayca eklenebilir.
+Implemented components include:
 
----
+- local text-chat workflow
+- Turkish to English translation
+- English to Turkish translation
+- Hugging Face model caching for offline reuse after initial download
+- modular Python package structure
+- environment-based configuration
 
-## 🧩 Klasör Yapısı
+Some folders in the repository are placeholders for future modules and are not presented as completed features.
 
-```
+## Tech Stack
+
+- Python 3.10+
+- Hugging Face Transformers
+- PyTorch
+- SentencePiece
+- python-dotenv
+
+## Models
+
+The project is configured around the following models:
+
+- `facebook/blenderbot-400M-distill` - text chat
+- `Helsinki-NLP/opus-mt-tr-en` - Turkish to English translation
+- `Helsinki-NLP/opus-mt-tc-big-en-tr` - English to Turkish translation
+
+Models are stored outside Git tracking under the local cache directory.
+
+## Project Structure
+
+```text
 ai_assistant/
-│
 ├── core/
-│   ├── ai_engine.py          # Ana model (chat motoru)
-│   ├── config.py             # Ortak yapılandırma
-│   ├── logger.py             # (Opsiyonel) Loglama altyapısı
-│
 ├── modules/
 │   ├── text_chat/
-│   │   ├── handler.py        # Ana sohbet akışı
-│   │   └── __init__.py
 │   ├── translator/
-│   │   ├── handler.py        # Türkçe-İngilizce çeviri motoru
-│   │   └── __init__.py
-│   ├── summarizer/           # (Opsiyonel) Özetleme modülü
-│   ├── sentiment_analyzer/   # (Opsiyonel) Duygu analizi modülü
-│   └── image_captioner/      # (Opsiyonel) Görsel açıklama modülü
-│
+│   ├── summarizer/          # placeholder / future work
+│   ├── sentiment_analyzer/  # placeholder / future work
+│   └── image_captioner/     # placeholder / future work
 ├── data/
-│   └── cache/                # Local Hugging Face modelleri
-│
-├── run.py                    # Giriş noktası
+│   └── cache/
+├── tests/
+├── run.py
 ├── requirements.txt
 └── README.md
 ```
 
----
-
-## 🚀 Kurulum
-
-### 1️⃣ Gerekli kütüphaneleri yükle:
+## Setup
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2️⃣ Modelleri indir:
+The required Hugging Face models can be downloaded on first use or placed in the local cache directory in advance.
 
-Projede kullanılan modeller:
-
-* `facebook/blenderbot-400M-distill` *(chat motoru)*
-* `Helsinki-NLP/opus-mt-tr-en` *(Türkçe → İngilizce çeviri)*
-* `Helsinki-NLP/opus-mt-tc-big-en-tr` *(İngilizce → Türkçe çeviri)*
-
-Bu modeller ilk çalıştırmada otomatik olarak `data/cache/` altına kaydedilir.
-İstersen Hugging Face üzerinden local olarak da ekleyebilirsin.
-
-### ⚙️ Model Kurulumu
-
-Bu proje **Hugging Face modellerini local cache dizinine indirerek** çalışır.
-İlk defa çalıştırmadan önce aşağıdaki komutlarla modelleri indirmeniz önerilir:
-
-```bash
-# Hugging Face CLI yüklü değilse:
-pip install -U "huggingface_hub[cli]"
-
-# Türkçe → İngilizce çeviri modeli
-huggingface-cli download Helsinki-NLP/opus-mt-tr-en --local-dir ./data/cache/opus-mt-tr-en
-
-# İngilizce → Türkçe çeviri modeli
-huggingface-cli download Helsinki-NLP/opus-mt-tc-big-en-tr --local-dir ./data/cache/opus-mt-tc-big-en-tr
-
-# Sohbet modeli (AI beyni)
-huggingface-cli download facebook/blenderbot-400M-distill --local-dir ./data/cache/models--facebook--blenderbot-400M-distill
-```
-
-İndirilen dosyalar `data/cache/` klasöründe saklanır.
-Bu işlem yalnızca ilk kurulumda yapılır.
-Sonrasında sistem **offline olarak** (internetsiz) çalışabilir ✅
-
-> 💡 Alternatif: Modelleri manuel olarak indirip `data/cache/` dizinine çıkarabilirsiniz.
-
-### 🔐 Not
-
-`data/cache/` klasörü `.gitignore` içindedir,
-yani model dosyaları GitHub’a yüklenmez (repo boyutu küçük kalır).
-Projeyi klonlayan kullanıcılar yukarıdaki komutlarla modelleri indirebilir.
-
-### 3️⃣ Çalıştır:
+Run the CLI entry point with:
 
 ```bash
 python run.py
 ```
 
----
+## Status
 
-## 💬 Örnek Kullanım
+This is a learning and architecture experiment rather than a production assistant. The current codebase focuses on local inference, translation, and modular organization.
 
-```
-👤 Sen: Merhaba  
-🤖 AI: Merhaba! Nasılsın?
+Potential future work includes summarization, sentiment analysis, image captioning, stronger logging, and a web API.
 
-👤 Sen: Bugün hava çok güzel.  
-🤖 AI: Evet, güneşli bir gün, dışarı çıkmak güzel olurdu.
-```
+## License
 
----
-
-## 🧠 Teknolojiler
-
-| Teknoloji                   | Açıklama                          |
-| --------------------------- | --------------------------------- |
-| Python 3.10+                | Projenin temel dili               |
-| Transformers (Hugging Face) | Model yükleme ve pipeline sistemi |
-| Torch (PyTorch)             | Derin öğrenme altyapısı           |
-| SentencePiece               | Tokenizer altyapısı               |
-| dotenv                      | Config yönetimi                   |
-| Modüler mimari              | Genişletilebilir yapı tasarımı    |
-
----
-
-## 🧰 Geliştirme Planları
-
-* Personality (karakter/tonlama) sistemi
-* Loglama ve hata izleme altyapısı
-* Özetleme (summarizer) modülü
-* Görsel açıklama (image captioner)
-* FastAPI tabanlı web arayüzü
-
----
-
-## 📜 Lisans
-
-Bu proje MIT lisansı altında yayınlanmıştır.
-© 2025 [Sefa Taşdemir](https://github.com/sefatasdemir22)
-
----
-
-## 🧩 Katkı
-
-Katkıda bulunmak isterseniz:
-
-1. Fork oluşturun
-2. Yeni bir dal açın (`feature/yenilik-adi`)
-3. Değişikliklerinizi commit edin
-4. Pull request gönderin
-
----
-
-> **Not:** Bu proje, modüler ve genişletilebilir AI asistanı oluşturmak isteyen geliştiriciler için örnek bir mimari sunar.
+MIT License.
